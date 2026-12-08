@@ -143,7 +143,7 @@ def build_thinking_config(model, thinking, thinking_level="auto",
 # Full set supported by Nano Banana Pro and Nano Banana 2.
 _AR_FULL = ("1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4",
             "9:16", "16:9", "21:9", "9:21", "1:4", "4:1", "1:8", "8:1")
-# Nano Banana 2 Lite: the same minus 9:21.
+# Nano Banana 3 and Nano Banana 2 Lite: the same minus 9:21.
 _AR_LITE = tuple(a for a in _AR_FULL if a != "9:21")
 # Legacy 2.5 Flash Image: the ten common ones only.
 _AR_LEGACY = ("1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9")
@@ -156,7 +156,21 @@ _AR_LEGACY = ("1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "
 #   thinking_levels  levels the model accepts for image generation; empty = the
 #                    model takes no thinking config at all.
 #   image_search     Google Image Search grounding (on top of web search).
+# The first entry is the node's default model.
 IMAGE_MODEL_CAPS = {
+    # Released 2026-12-08. Google documents temperature / top_p as deprecated
+    # here (they only reach the text side, not the image), so they are not sent.
+    "gemini-nano-banana-3": {
+        "label": "Nano Banana 3",
+        "aspect_ratios": _AR_LITE,
+        "resolutions": ("1K", "2K", "4K", "8K"),   # no 512
+        "google_search": True,
+        "image_search": True,
+        "max_images": 14,
+        "sampling": False,
+        "locations": ("global",),
+        "thinking_levels": ("minimal", "medium", "high"),   # default medium
+    },
     "gemini-nano-banana-2.1": {
         "label": "Nano Banana 2.1",
         "aspect_ratios": _AR_FULL,
@@ -219,7 +233,7 @@ IMAGE_MODEL_CAPS = {
 # Dropdown contents: the union, so one list serves every model. Anything the
 # selected model can't do is caught at run time with a specific message.
 ASPECT_RATIOS = list(_AR_FULL)
-RESOLUTIONS = ["512", "1K", "2K", "4K"]
+RESOLUTIONS = ["512", "1K", "2K", "4K", "8K"]
 IMAGE_THINKING_CHOICES = ["auto", "minimal", "medium", "high"]
 SEARCH_MODES = ["off", "web", "web + image"]
 

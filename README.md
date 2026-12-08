@@ -90,18 +90,18 @@ The previous node is kept as `nano_banana_vertex.py` but is not loaded. To go ba
 *   **Category:** `image/generation`
 *   **Inputs:**
     *   `credentials`: Key file (see Credentials). Optional `project_id` / `service_account` sockets override it.
-    *   `model`: Nano Banana 2.1 (default, `gemini-nano-banana-2.1`), Nano Banana Pro (`gemini-3-pro-image`), Nano Banana 2 (`gemini-3.1-flash-image`), Nano Banana 2 Lite (`gemini-3.1-flash-lite-image`), Nano Banana (Gemini 2.5) (`gemini-2.5-flash-image`, retires 2027-03-15).
-    *   `location`: Only `global` is offered for Nano Banana 2.1.
+    *   `model`: Nano Banana 3 (default, `gemini-nano-banana-3`), Nano Banana 2.1 (`gemini-nano-banana-2.1`), Nano Banana Pro (`gemini-3-pro-image`), Nano Banana 2 (`gemini-3.1-flash-image`), Nano Banana 2 Lite (`gemini-3.1-flash-lite-image`), Nano Banana (Gemini 2.5) (`gemini-2.5-flash-image`, retires 2027-03-15).
+    *   `location`: Only `global` is offered for Nano Banana 3 and 2.1.
     *   `prompt`: Text prompt.
     *   `images`: Reference images. A new `image_N` slot appears each time one is connected, up to 14 (3 on Gemini 2.5). Every frame of a connected batch counts as an image.
-    *   `aspect_ratio`: `auto` (follow the input image, or the model's default) plus the ratios the model supports. Lite has no `9:21`; Gemini 2.5 has the ten common ones only.
-    *   `resolution`: The sizes the model supports. `512` is Nano Banana 2 only, Lite is `1K` only, greyed out on Gemini 2.5. Google currently ignores `image_size` on Nano Banana 2 and returns ~1K regardless.
-    *   `thinking_level`: `auto` plus the model's levels: 2.1 minimal/medium/high, Nano Banana 2 minimal/high. Greyed out on Pro, Lite and Gemini 2.5.
-    *   `google_search`: `off` / `web`, plus `web + image` (Google Image Search) on 2.1 and Nano Banana 2. Greyed out on Lite and Gemini 2.5.
+    *   `aspect_ratio`: `auto` (follow the input image, or the model's default) plus the ratios the model supports. Nano Banana 3 and Lite have no `9:21`; Gemini 2.5 has the ten common ones only.
+    *   `resolution`: The sizes the model supports. `8K` is Nano Banana 3 only, `512` is Nano Banana 2 only, Lite is `1K` only, greyed out on Gemini 2.5. Google currently ignores `image_size` on Nano Banana 2 and returns ~1K regardless. An 8K image is up to 10880x6120 and takes about 0.8 GB in ComfyUI, so a batch of 4 needs over 3 GB of RAM.
+    *   `thinking_level`: `auto` plus the model's levels: Nano Banana 3 and 2.1 minimal/medium/high, Nano Banana 2 minimal/high. Greyed out on Pro, Lite and Gemini 2.5.
+    *   `google_search`: `off` / `web`, plus `web + image` (Google Image Search) on Nano Banana 3, 2.1 and 2. Greyed out on Lite and Gemini 2.5.
     *   `batch_size`: 1 to 4 generations, run at the same time and returned as one image batch. Each gets its own seed and its own empty-response retries. If some fail, the rest still return, and a warning toast in the browser (plus the console log) says which failed and why. If all fail, the node errors with every reason. An image that comes back a different size from the rest is reported the same way rather than resized.
-    *   `seed`: Greyed out on Nano Banana 2.1, which rejects it and is random every run. It still changes after each queue, so the node re-runs.
+    *   `seed`: Greyed out on Nano Banana 3 and 2.1, which are random every run. It still changes after each queue, so the node re-runs.
     *   `retry_on_empty`: On by default. When the API returns 200 with no image (a safety trip, a recitation stop), re-sends up to 3 attempts. Skipped for stops that would repeat identically (blocked prompt, prohibited content, MAX_TOKENS).
-    *   Advanced: `system_instruction`, `temperature`, `top_p` (the last two greyed out on Nano Banana 2.1).
+    *   Advanced: `system_instruction`, `temperature`, `top_p` (the last two greyed out on Nano Banana 3 and 2.1).
 *   **Output:**
     *   `image`: The generated images, as one batch.
 
